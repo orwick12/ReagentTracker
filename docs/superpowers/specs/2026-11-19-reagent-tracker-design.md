@@ -51,6 +51,24 @@ there, a working reference.
 | Spell's reagent | `C_TooltipInfo.GetSpellByID(id)` lines include `"Reagents: \|nFlash Powder"` | readable / readable |
 | Player auras | `C_UnitAuras.GetAuraDataByIndex` | readable / **blocked** (error) |
 
+### Poison restock probe (2026-12-28, `spike/RRTPoisonProbe`, build 71619, level 48 rogue, out of combat)
+
+| Need | API | Result |
+|---|---|---|
+| Vendor list | `GetMerchantNumItems`, `GetMerchantItemID(i)`, `C_MerchantFrame.GetItemInfo(i)` → `{price, stackCount, numAvailable (-1 = unlimited), hasExtendedCost, isPurchasable, name}`, `GetMerchantItemMaxStack(i)` (20 for reagents). `GetMerchantItemInfo` is **missing**. | readable |
+| Vendor price | `price` is for `stackCount` items (Empty Vial: price 18, stackCount 5). | readable |
+| Buy | `BuyMerchantItem(i, 1)` from a StaticPopup `OnAccept` bought **1** Empty Vial (count 0 → 1, money −4c): quantity is in items, not bundles. | works |
+| Recipes (classic) | `GetNumTradeSkills`, `GetTradeSkillInfo`, `GetCraft*` | **missing** |
+| Recipes (modern) | `C_TradeSkillUI.GetRecipeSchematic(craftSpellID, false)` with **no window open** → `{outputItemID, quantityMin/Max, reagentSlotSchematics = {{reagents = {{itemID}}, quantityRequired}}}`, correct for all 20 ranks, trained or not (round 2). `GetAllRecipeIDs` fills only while the Poisons window (`ProfessionsFrame`) is open; `TRADE_SKILL_SHOW` does fire then. Opening a vendor closes the window. | readable |
+| Known recipe | `IsPlayerSpell(craftSpellID)`: true for trained ranks, **false for untrained** (round 2, level 48: Instant IV 11341 false though level 44 allows it — level is not a proxy). | readable |
+| UI | `ButtonFrameTemplate`, `BasicFrameTemplateWithInset`, `PortraitFrameTemplate`, `InputBoxTemplate`, `UIPanelButtonTemplate`, `UIPanelCloseButton`, `StaticPopupDialogs`, `UISpecialFrames` exist. Coins: `C_CurrencyInfo.GetCoinTextureString` / `GetMoneyString` (`GetCoinTextureString` global is missing). | exist |
+
+Craft spell → product (round 2, names and products confirmed in game; all yield 1): Instant 8681/8687/8691/11341/11342/11343 → 6947/6949/6950/8926/8927/8928; Crippling 3420/3421 → 3775/3776; Mind-numbing 5763/8694/11400 → 5237/6951/9186; Deadly 2835/2837/11357/11358/25347 → 2892/2893/8984/8985/20844; Wound 13220/13228/13229/13230 → 10918/10920/10921/10922. Forever also has Atrophic 439503, Numbing 439505, Sebacious 439500, Occult I/II 458822/1214168 (not handled).
+
+The poison vendor visited sold: Empty/Leaded/Crystal Vial 3371/3372/8925,
+Dust of Decay 2928, Dust of Deterioration 8924, Essence of Pain 2930, Essence of Agony 8923,
+Deathweed 5173, plus Flash Powder and Thieves' Tools.
+
 Item and spell IDs match original Classic (Vanish 1856, Flash Powder 5140, Instant Poison 6947,
 Crippling Poison 3775). Enchant ID 323 = Instant Poison. Poisons are bag items applied as
 temporary weapon enchants and do **not** appear as spells, so poison tracking is by level.

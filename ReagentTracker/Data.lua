@@ -23,18 +23,54 @@ end
 
 local Data = {}
 
+-- Rogue poison families: rank-ordered craft spell -> product item. Every pair confirmed in game
+-- 2026-12-28 (probe round 2: IsPlayerSpell + C_TradeSkillUI.GetRecipeSchematic outputItemID).
+-- Reagents are not listed here: the game supplies them (GetRecipeSchematic) at run time.
+Data.poisonFamilies = {
+  { key = "instant_poison", label = "Instant Poison", ranks = {
+    { spell = 8681, item = 6947 }, { spell = 8687, item = 6949 }, { spell = 8691, item = 6950 },
+    { spell = 11341, item = 8926 }, { spell = 11342, item = 8927 }, { spell = 11343, item = 8928 } } },
+  { key = "crippling_poison", label = "Crippling Poison", ranks = {
+    { spell = 3420, item = 3775 }, { spell = 3421, item = 3776 } } },
+  { key = "mind_numbing_poison", label = "Mind-numbing Poison", ranks = {
+    { spell = 5763, item = 5237 }, { spell = 8694, item = 6951 }, { spell = 11400, item = 9186 } } },
+  { key = "deadly_poison", label = "Deadly Poison", ranks = {
+    { spell = 2835, item = 2892 }, { spell = 2837, item = 2893 }, { spell = 11357, item = 8984 },
+    { spell = 11358, item = 8985 }, { spell = 25347, item = 20844 } } },
+  { key = "wound_poison", label = "Wound Poison", ranks = {
+    { spell = 13220, item = 10918 }, { spell = 13228, item = 10920 }, { spell = 13229, item = 10921 },
+    { spell = 13230, item = 10922 } } },
+}
+
+-- Everything the vendor restock can buy, in window/popup order. Flash Powder is bought as-is
+-- (direct); it is offered once Vanish (1856, rank 2 1857) is known.
+Data.restock = { { key = "flash_powder", label = "Flash Powder", direct = true, ranks = {
+  { spell = 1856, item = 5140 }, { spell = 1857, item = 5140 } } } }
+for _, f in ipairs(Data.poisonFamilies) do Data.restock[#Data.restock + 1] = f end
+
+-- Display entry for a poison family: counts every rank's product, unlocked by level.
+local function poison(key, level)
+  for _, f in ipairs(Data.poisonFamilies) do
+    if f.key == key then
+      local items = {}
+      for _, r in ipairs(f.ranks) do items[#items + 1] = r.item end
+      return { key = key, label = f.label, level = level, items = items }
+    end
+  end
+  error("unknown poison family " .. key)
+end
+
 Data.weaponDefaultOn = { ROGUE = true, SHAMAN = true }
 
 Data.classes = {
   ROGUE = class({
     { key = "flash_powder", label = "Flash Powder", items = { 5140 }, spells = { 1856, 1857 } },
     { key = "blinding_powder", label = "Blinding Powder", items = { 5530 }, spells = { 2094 } },
-    { key = "instant_poison", label = "Instant Poison", level = 20,
-      items = { 6947, 6949, 6950, 8926, 8927, 8928 } },
-    { key = "crippling_poison", label = "Crippling Poison", level = 20, items = { 3775, 3776 } },
-    { key = "mind_numbing_poison", label = "Mind-numbing Poison", level = 24, items = { 5237, 6951, 9186 } },
-    { key = "deadly_poison", label = "Deadly Poison", level = 30, items = { 2892, 2893, 8984, 8985, 20844 } },
-    { key = "wound_poison", label = "Wound Poison", level = 32, items = { 10918, 10920, 10921, 10922 } },
+    poison("instant_poison", 20),
+    poison("crippling_poison", 20),
+    poison("mind_numbing_poison", 24),
+    poison("deadly_poison", 30),
+    poison("wound_poison", 32),
   }),
 
   MAGE = class({
