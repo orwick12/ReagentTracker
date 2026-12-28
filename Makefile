@@ -43,7 +43,14 @@ package: check ## Build release/ReagentTracker-<version>.zip (the installable ad
 	@rm -rf build && mkdir -p "build/$(ADDON)" release
 	cp $(ADDON)/*.toc $(ADDON)/*.lua LICENSE "build/$(ADDON)/"
 	@rm -f "release/$(ADDON)-$(VERSION).zip"
-	cd build && zip -qrX "../release/$(ADDON)-$(VERSION).zip" $(ADDON)
+	@# Git Bash on Windows has no zip; fall back to Python's zipfile there. Not python3:
+	@# on Windows that is the Store stub, which prints "not found" and exits 0.
+	if command -v zip >/dev/null 2>&1; then \
+	  cd build && zip -qrX "../release/$(ADDON)-$(VERSION).zip" $(ADDON); \
+	else \
+	  cd build && python -m zipfile -c "../release/$(ADDON)-$(VERSION).zip" $(ADDON); \
+	fi
+	@test -s "release/$(ADDON)-$(VERSION).zip" || { echo "package: no zip was written" >&2; exit 1; }
 	@rm -rf build
 	@unzip -l "release/$(ADDON)-$(VERSION).zip"
 
