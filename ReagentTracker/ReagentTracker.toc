@@ -1,6 +1,6 @@
 ## Interface: 16001
 ## Title: Reagent Tracker
-## Notes: Minimal text tracker for weapon poisons/buffs and class reagents. /rrt for options.
+## Notes: Minimal text tracker for weapon poisons/buffs and class reagents, plus rogue poison restock at vendors. /rrt for options, /rrt poisons for restock thresholds.
 ## Version: 0.2.0
 ## SavedVariables: ReagentTrackerDB
 ## SavedVariablesPerCharacter: ReagentTrackerCharDB
