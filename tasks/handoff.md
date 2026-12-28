@@ -2,13 +2,13 @@
 
 Newest entry on top. Each entry is a snapshot so the next session starts with full context.
 
-## 2026-12-28 — feat/poison-restock
+## 2026-12-28 — main @ v0.2.0 (released)
 
-**Status / where we are:** Poison restock is built and Brian ran it in game ("it worked and looked good"). `/rrt poisons` (or the right-click menu) opens a thresholds window: Flash Powder plus the five poison families at your best known rank. At a vendor that sells the ingredients, a popup offers to buy them and reports what arrived. It buys only; crafting stays manual. 56/56 `make check`. On branch `feat/poison-restock` with a pull request open; not released.
+**Status / where we are:** Poison restock is built and Brian ran it in game ("it worked and looked good"). `/rrt poisons` (or the right-click menu) opens a thresholds window: Flash Powder plus the five poison families at your best known rank. At a vendor that sells the ingredients, a popup offers to buy them and reports what arrived. It buys only; crafting stays manual. 56/56 `make check`. Merged (PR #2) and **released as v0.2.0** (zip and notes on the GitHub release, confirmed by Brian).
 
-**Current focus:** review and merge the pull request.
+**Current focus:** nothing in progress; v0.2.0 is shipped.
 
-**Needs Brian (you):** merge the pull request; bump `## Version:` and `make release` when you want it shipped. Optionally confirm the unchecked cases: not-enough-gold popup, closing the vendor with the popup up, a vendor selling only some ingredients, an alt's separate thresholds.
+**Needs Brian (you):** optionally confirm the unchecked cases: not-enough-gold popup, closing the vendor with the popup up, a vendor selling only some ingredients, an alt's separate thresholds.
 
 **Can be done autonomously:** Forever-only poisons (Atrophic, Numbing, Sebacious, Occult) as more rows in `Data.restock`; point `make install` at the Windows AddOns folder.
 
@@ -16,7 +16,7 @@ Newest entry on top. Each entry is a snapshot so the next session starts with fu
 
 **Open questions:** does Vanish rank 2 (1857) report as known (Flash Powder unlock)? Limited-stock vendors never met in game.
 
-**Worth knowing:** Forever has no classic trade-skill API; the Poisons window can't be read while a vendor is open (opening a vendor closes it). Known ranks come from `IsPlayerSpell(craftSpellID)` and recipes from `C_TradeSkillUI.GetRecipeSchematic(spell, false)`, which works with no window open. `BuyMerchantItem` quantity is in single items. All recorded in the constraint table of the 2026-11-19 spec. Level is not a proxy for known ranks (level 48 rogue lacked Instant Poison IV).
+**Worth knowing:** `make release` now works end to end on Windows. Its first run stopped at packaging because Git Bash has no `zip`; `make package` now falls back to `python -m zipfile` (never `python3`, the Store stub) and fails if no zip is written. The v0.2.0 run was the first to complete the commit, tag, push and publish steps. Forever has no classic trade-skill API; the Poisons window can't be read while a vendor is open (opening a vendor closes it). Known ranks come from `IsPlayerSpell(craftSpellID)` and recipes from `C_TradeSkillUI.GetRecipeSchematic(spell, false)`, which works with no window open. `BuyMerchantItem` quantity is in single items. All recorded in the constraint table of the 2026-11-19 spec. Level is not a proxy for known ranks (level 48 rogue lacked Instant Poison IV).
 
 ## 2026-12-28 08:54 — main @ 7e3a3e2
 
