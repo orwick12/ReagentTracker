@@ -45,10 +45,20 @@ end
 local tests = {}
 function test(name, fn) tests[#tests + 1] = { name = name, fn = fn } end
 
+-- io.popen runs cmd.exe on Windows (even under Git Bash) and /bin/sh elsewhere.
 local files = {}
-local p = io.popen("ls tests/test_*.lua 2>/dev/null")
-for line in p:lines() do files[#files + 1] = line end
+local windows = package.config:sub(1, 1) == "\\"
+local listCmd = windows and 'dir /b /a-d "tests\\test_*.lua" 2>nul'
+                         or "ls tests/test_*.lua 2>/dev/null"
+local p = io.popen(listCmd)
+for line in p:lines() do
+  line = line:gsub("%s+$", "")
+  if line ~= "" then
+    files[#files + 1] = windows and ("tests/" .. line) or line
+  end
+end
 p:close()
+table.sort(files)
 
 local passed, failed = 0, 0
 for _, f in ipairs(files) do
@@ -68,4 +78,8 @@ for _, f in ipairs(files) do
 end
 
 print(string.format("%d passed, %d failed", passed, failed))
+if passed + failed == 0 then
+  print("FAIL no tests found or run (looked for tests/test_*.lua)")
+  os.exit(1)
+end
 os.exit(failed == 0 and 0 or 1)
