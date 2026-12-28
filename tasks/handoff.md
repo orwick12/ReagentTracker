@@ -2,6 +2,20 @@
 
 Newest entry on top. Each entry is a snapshot so the next session starts with full context.
 
+## 2026-12-28 08:54 — main @ 7e3a3e2
+
+**Status / where we are:** The addon itself has not changed since v0.1.0. Pull request #1 is merged: it added the setup that lets Claude work unattended (`scripts/check.sh`, a GitHub check on pull requests, a stop hook for cloud sessions, block rules including `make release`, `REVIEW.md`, and a `verify` skill). 36/36 tests pass on Windows, on Mac and in the GitHub check on Linux.
+
+**Current focus:** nothing in progress. Next is checking the other classes in game.
+
+**Needs Brian (you):** run `/rrt check` on characters that aren't rogues and paste the output. Only the game can confirm that data.
+
+**Blockers:** none.
+
+**Open questions:** does Forever have a hunter ammo slot? The stop hook has not been tried in a real cloud session.
+
+**Worth knowing:** on Windows the check used to pass while running 0 tests, because `ls` in `tests/run.lua` went through `cmd.exe`. It now lists tests properly there and fails if it finds none. The check, hook and settings are locked, so Claude's edit tools can't change them; Brian has to.
+
 ## 2026-11-19 14:04 — main @ 2a5f357
 
 **Status / where we are:** Reagent Tracker v0.1.0 is built, verified in game on Brian's level 22 rogue, and public at github.com/orwick12/ReagentTracker with the installable zip on the v0.1.0 release for Brian's friend. This session added the MIT license (in the repo and, from the next release on, in the zip), uninstalled the throwaway probe addon (code kept in `spike/`), and added a human-only `make release` (`scripts/release.sh`). 36/36 tests pass (`make check`).
