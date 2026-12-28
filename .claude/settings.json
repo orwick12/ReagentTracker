@@ -16,7 +16,11 @@
       "Bash(make release*)",
       "Bash(make * release*)",
       "Bash(*scripts/release.sh*)",
-      "Bash(gh release *)"
+      "Bash(gh release *)",
+      "Edit(/scripts/check.sh)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/settings*.json)",
+      "Edit(/tests/acceptance/**)"
     ]
   },
   "hooks": {
