@@ -179,6 +179,10 @@ function ns.OpenMenu()
     root:CreateCheckbox("Lock position", function() return db.locked end,
       function() db.locked = not db.locked; ns.Refresh() end)
     root:CreateButton("Reset position", function() db.point = nil; applyPoint() end)
+    if playerClass == "ROGUE" then
+      root:CreateDivider()
+      root:CreateButton("Poison thresholds...", ns.OpenPoisonWindow)
+    end
   end)
 end
 
@@ -252,6 +256,7 @@ SlashCmdList.REAGENTTRACKER = function(msg)
   msg = (msg or ""):lower():match("^%s*(.-)%s*$")
   if msg == "check" then checkData()
   elseif msg == "debug" then debugDump()
+  elseif msg == "poisons" then ns.OpenPoisonWindow()
   else ns.OpenMenu() end
 end
 

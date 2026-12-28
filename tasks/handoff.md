@@ -2,6 +2,22 @@
 
 Newest entry on top. Each entry is a snapshot so the next session starts with full context.
 
+## 2026-12-28 — feat/poison-restock
+
+**Status / where we are:** Poison restock is built and Brian ran it in game ("it worked and looked good"). `/rrt poisons` (or the right-click menu) opens a thresholds window: Flash Powder plus the five poison families at your best known rank. At a vendor that sells the ingredients, a popup offers to buy them and reports what arrived. It buys only; crafting stays manual. 56/56 `make check`. On branch `feat/poison-restock` with a pull request open; not released.
+
+**Current focus:** review and merge the pull request.
+
+**Needs Brian (you):** merge the pull request; bump `## Version:` and `make release` when you want it shipped. Optionally confirm the unchecked cases: not-enough-gold popup, closing the vendor with the popup up, a vendor selling only some ingredients, an alt's separate thresholds.
+
+**Can be done autonomously:** Forever-only poisons (Atrophic, Numbing, Sebacious, Occult) as more rows in `Data.restock`; point `make install` at the Windows AddOns folder.
+
+**Blockers:** none.
+
+**Open questions:** does Vanish rank 2 (1857) report as known (Flash Powder unlock)? Limited-stock vendors never met in game.
+
+**Worth knowing:** Forever has no classic trade-skill API; the Poisons window can't be read while a vendor is open (opening a vendor closes it). Known ranks come from `IsPlayerSpell(craftSpellID)` and recipes from `C_TradeSkillUI.GetRecipeSchematic(spell, false)`, which works with no window open. `BuyMerchantItem` quantity is in single items. All recorded in the constraint table of the 2026-11-19 spec. Level is not a proxy for known ranks (level 48 rogue lacked Instant Poison IV).
+
 ## 2026-12-28 08:54 — main @ 7e3a3e2
 
 **Status / where we are:** The addon itself has not changed since v0.1.0. Pull request #1 is merged: it added the setup that lets Claude work unattended (`scripts/check.sh`, a GitHub check on pull requests, a stop hook for cloud sessions, block rules including `make release`, `REVIEW.md`, and a `verify` skill). 36/36 tests pass on Windows, on Mac and in the GitHub check on Linux.

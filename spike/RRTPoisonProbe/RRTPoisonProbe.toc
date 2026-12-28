@@ -1,0 +1,6 @@
+## Interface: 16001
+## Title: RRT Poison Probe (throwaway)
+## Notes: Throwaway probe for poison restock (round 2): known ranks, recipe schematics, Poisons window. /rrtp. Delete when done.
+## SavedVariables: RRTPoisonProbeDB
+
+RRTPoisonProbe.lua

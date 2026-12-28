@@ -95,3 +95,39 @@ test("spec values spot-check", function()
   eq(find("PALADIN", "symbol_of_kings").low, 20)
   eq(find("MAGE", "rune_of_teleportation").low, 2)
 end)
+
+test("poison families: confirmed craft spell -> product IDs, ascending rank", function()
+  local byKey = {}
+  for _, f in ipairs(D.poisonFamilies) do byKey[f.key] = f end
+  local function pairsOf(key)
+    local out = {}
+    for _, r in ipairs(byKey[key].ranks) do out[#out + 1] = { r.spell, r.item } end
+    return out
+  end
+  -- Confirmed in game 2026-12-28 (probe round 2, GetRecipeSchematic outputItemID).
+  eq(pairsOf("instant_poison"), { { 8681, 6947 }, { 8687, 6949 }, { 8691, 6950 }, { 11341, 8926 }, { 11342, 8927 }, { 11343, 8928 } })
+  eq(pairsOf("crippling_poison"), { { 3420, 3775 }, { 3421, 3776 } })
+  eq(pairsOf("mind_numbing_poison"), { { 5763, 5237 }, { 8694, 6951 }, { 11400, 9186 } })
+  eq(pairsOf("deadly_poison"), { { 2835, 2892 }, { 2837, 2893 }, { 11357, 8984 }, { 11358, 8985 }, { 25347, 20844 } })
+  eq(pairsOf("wound_poison"), { { 13220, 10918 }, { 13228, 10920 }, { 13229, 10921 }, { 13230, 10922 } })
+  eq(#D.poisonFamilies, 5)
+end)
+
+test("rogue poison entries count exactly the family's products", function()
+  for _, f in ipairs(D.poisonFamilies) do
+    local items = {}
+    for _, r in ipairs(f.ranks) do items[#items + 1] = r.item end
+    local e = find("ROGUE", f.key)
+    ok(e, f.key .. " has no rogue entry")
+    eq(e.items, items, f.key)
+    eq(e.label, f.label, f.key .. " label")
+  end
+end)
+
+test("restock list: Flash Powder (direct, Vanish ranks) then the poison families", function()
+  local fp = D.restock[1]
+  eq({ fp.key, fp.label, fp.direct }, { "flash_powder", "Flash Powder", true })
+  eq(fp.ranks, { { spell = 1856, item = 5140 }, { spell = 1857, item = 5140 } })
+  for i, f in ipairs(D.poisonFamilies) do ok(D.restock[i + 1] == f, "poison family " .. f.key) end
+  eq(#D.restock, #D.poisonFamilies + 1)
+end)
