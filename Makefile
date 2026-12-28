@@ -1,5 +1,19 @@
 .DEFAULT_GOAL := help
 
+# Windows: the recipes are POSIX shell. Without this, make run from PowerShell or cmd
+# falls back to cmd.exe. Use Git for Windows' sh and Unix tools (override GIT_USR_BIN
+# if Git lives elsewhere). Mac and Linux skip this block.
+ifeq ($(OS),Windows_NT)
+  empty :=
+  space := $(empty) $(empty)
+  GIT_USR_BIN ?= C:/Program Files/Git/usr/bin
+  ifeq ($(wildcard $(subst $(space),\$(space),$(GIT_USR_BIN))/sh.exe),)
+    $(error No sh.exe in "$(GIT_USR_BIN)". Install Git for Windows, set GIT_USR_BIN, or run make from Git Bash)
+  endif
+  export PATH := $(GIT_USR_BIN);$(PATH)
+  SHELL := sh.exe
+endif
+
 WOW_ADDONS ?= /Applications/World of Warcraft/_forever_/Interface/AddOns
 ADDON      := ReagentTracker
 VERSION    := $(shell sed -n 's/^\#\# Version: *//p' $(ADDON)/$(ADDON).toc)
@@ -13,7 +27,7 @@ test: ## Run the test suite (LuaJIT)
 	luajit tests/run.lua
 
 lint: ## Syntax-check every addon file as Lua 5.1
-	@for f in $(ADDON)/*.lua; do luajit -bl "$$f" > /dev/null || exit 1; done; echo "lint: ok"
+	@bad=0; for f in $(ADDON)/*.lua; do luajit -bl "$$f" > /dev/null || bad=1; done; [ $$bad = 0 ] || exit 1; echo "lint: ok"
 
 check: lint test ## The gate — lint + tests
 
